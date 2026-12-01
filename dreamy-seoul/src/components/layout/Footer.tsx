@@ -4,6 +4,7 @@ import { InstagramIcon, WhatsAppIcon } from "@/components/brand/SocialIcons";
 import { Sparkle } from "@/components/brand/Decorations";
 import { siteConfig, instagramUrl } from "@/lib/site-config";
 import { buildWhatsAppUrl, GENERIC_MESSAGE } from "@/lib/utils/whatsapp";
+import CurrentYear from "@/components/layout/CurrentYear";
 
 export default function Footer() {
   const whatsapp = buildWhatsAppUrl(siteConfig.whatsappNumber, GENERIC_MESSAGE);
@@ -56,8 +57,8 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-lila/40 py-4 text-center text-xs text-ciruela">
-        © {new Date().getFullYear()} {siteConfig.name}. Todos los precios en pesos mexicanos (MXN).
+        <div className="border-t border-lila/40 py-4 text-center text-xs text-ciruela">
+        © <CurrentYear /> {siteConfig.name}. Todos los precios en pesos mexicanos (MXN).
       </div>
     </footer>
   );
