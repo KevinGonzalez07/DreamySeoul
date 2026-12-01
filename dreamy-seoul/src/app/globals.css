@@ -1,26 +1,57 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Paleta Dreamy Seoul, tomada del logo y del banner de la marca */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-crema: #fdf6e9;
+  --color-crema-oscuro: #f6ead3;
+
+  --color-lila: #b9a7d8;
+  --color-lila-suave: #e6dcf3;
+  --color-lila-claro: #f3edfa;
+
+  --color-rosa: #f7b8cf;
+  --color-rosa-suave: #fde4ee;
+
+  --color-cielo: #a9d4f0;
+  --color-cielo-suave: #dff0fa;
+
+  --color-dorado: #c9a66b;
+
+  /* Morados para texto: contraste suficiente sobre crema y pasteles */
+  --color-ciruela: #6b5b95;
+  --color-tinta: #3f3460;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-nunito), "Noto Sans KR", system-ui, sans-serif;
+  --font-hangul: var(--font-noto-kr), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #fdf6e9;
+  --foreground: #3f3460;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fondo degradado suave inspirado en el banner de la marca */
+.bg-dreamy {
+  background:
+    radial-gradient(60% 80% at 15% 10%, var(--color-lila-suave) 0%, transparent 60%),
+    radial-gradient(55% 70% at 90% 20%, var(--color-rosa-suave) 0%, transparent 60%),
+    var(--color-crema);
+}
+
+/* Respeta a quien prefiere menos animación */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
