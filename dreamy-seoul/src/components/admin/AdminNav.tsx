@@ -6,7 +6,7 @@ import { Boxes, CalendarDays, LayoutDashboard, Package, Settings, Tags } from "l
 
 const items = [
   { href: "/admin", label: "Inicio", icon: LayoutDashboard, ready: true },
-  { href: "/admin/productos", label: "Productos", icon: Package, ready: false },
+  { href: "/admin/productos", label: "Productos", icon: Package, ready: true },
   { href: "/admin/inventario", label: "Inventario", icon: Boxes, ready: false },
   { href: "/admin/categorias", label: "Categorías", icon: Tags, ready: true },
   { href: "/admin/eventos", label: "Eventos", icon: CalendarDays, ready: false },
