@@ -61,6 +61,10 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
 
       <div className="border-t border-lila/40 py-4 text-center text-xs text-ciruela">
         © <CurrentYear /> {siteConfig.name}. Todos los precios en pesos mexicanos (MXN).
+        <span className="mx-2" aria-hidden="true">·</span>
+        <Link href="/admin" prefetch={false} className="hover:underline">
+          Administración
+        </Link>
       </div>
     </footer>
   );
