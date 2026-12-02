@@ -53,3 +53,9 @@ export const upcomingEvents: DreamyEvent[] = [
   { id: "e1", title: "Bazar de ejemplo", description: "Estaremos con nuestros productos favoritos de Corea.", event_date: "2026-12-05", event_time: "11:00:00", location: "Lugar de ejemplo", image_url: null, is_published: true },
   { id: "e2", title: "Pop-up de ejemplo", description: "Ven a conocernos y a llevarte algo especial.", event_date: "2026-12-15", event_time: null, location: "Otro lugar de ejemplo", image_url: null, is_published: true },
 ];
+
+/** Todos los eventos publicados, próximos y pasados (ejemplo). */
+export const allEvents: DreamyEvent[] = [
+  ...upcomingEvents,
+  { id: "e3", title: "Evento finalizado (ejemplo)", description: "Gracias a todos los que nos visitaron.", event_date: "2026-11-20", event_time: null, location: "Lugar de ejemplo", image_url: null, is_published: true },
+];

@@ -4,18 +4,35 @@ import { CrescentMoon } from "@/components/brand/Decorations";
 import { formatEventDate, formatEventTime, getEventDateParts } from "@/lib/utils/format";
 import type { DreamyEvent } from "@/types";
 
-export default function EventCard({ event }: { event: DreamyEvent }) {
+type Props = { event: DreamyEvent; finished?: boolean };
+
+export default function EventCard({ event, finished = false }: Props) {
   const { day, month } = getEventDateParts(event.event_date);
 
   return (
-    <article className="flex overflow-hidden rounded-3xl border border-lila-suave bg-white/70 shadow-sm">
-      <div className="flex w-24 shrink-0 flex-col items-center justify-center bg-lila-suave px-2 py-4 text-ciruela">
+    <article
+      className={`flex overflow-hidden rounded-3xl border border-lila-suave bg-white/70 shadow-sm ${
+        finished ? "opacity-75" : ""
+      }`}
+    >
+      <div
+        className={`flex w-24 shrink-0 flex-col items-center justify-center px-2 py-4 text-ciruela ${
+          finished ? "bg-crema-oscuro" : "bg-lila-suave"
+        }`}
+      >
         <span className="font-display text-4xl font-semibold leading-none">{day}</span>
         <span className="mt-1 text-sm font-bold uppercase">{month}</span>
       </div>
 
       <div className="flex flex-1 flex-col gap-1 p-4">
-        <h3 className="font-display text-lg font-semibold text-tinta">{event.title}</h3>
+        <div className="flex flex-wrap items-center gap-2">
+          <h3 className="font-display text-lg font-semibold text-tinta">{event.title}</h3>
+          {finished && (
+            <span className="rounded-full bg-crema-oscuro px-2 py-0.5 text-xs font-bold text-ciruela">
+              Finalizado
+            </span>
+          )}
+        </div>
         <p className="text-xs font-semibold capitalize text-ciruela/70">
           {formatEventDate(event.event_date)}
         </p>

@@ -37,3 +37,8 @@ export function getEventDateParts(date: string): { day: string; month: string } 
 export function formatEventTime(time: string): string {
   return `${time.slice(0, 5)} h`;
 }
+
+/** Fecha de hoy en formato YYYY-MM-DD (zona horaria de México). */
+export function getTodayISO(): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+}
