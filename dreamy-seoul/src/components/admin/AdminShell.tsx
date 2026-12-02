@@ -1,9 +1,11 @@
 import Image from "next/image";
 import { connection } from "next/server";
+import AdminNav from "@/components/admin/AdminNav";
 import { logoutAction } from "@/lib/actions/auth";
 import { requireAdmin } from "@/lib/auth";
 
 export default async function AdminShell({ children }: { children: React.ReactNode }) {
+  // Todo el panel depende de la sesión: se calcula solo en cada petición real
   await connection();
   const user = await requireAdmin();
 
@@ -30,7 +32,11 @@ export default async function AdminShell({ children }: { children: React.ReactNo
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">{children}</main>
+
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 lg:flex-row">
+        <AdminNav />
+        <main className="min-w-0 flex-1">{children}</main>
+      </div>
     </div>
   );
 }
