@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Heart, Sparkles, Flower2, Moon } from "lucide-react";
-import { Sparkle, CrescentMoon } from "@/components/brand/Decorations";
+import { Flower2, Heart, Moon, Sparkles } from "lucide-react";
+import { CrescentMoon, Sparkle } from "@/components/brand/Decorations";
 import { WhatsAppIcon } from "@/components/brand/SocialIcons";
+import { getSiteSettings } from "@/lib/queries/settings";
 import { siteConfig } from "@/lib/site-config";
 import { buildWhatsAppUrl, GENERIC_MESSAGE } from "@/lib/utils/whatsapp";
 
@@ -13,8 +14,9 @@ const stickers = [
   { label: "Accesorios", icon: Moon, pos: "right-2 bottom-4 -rotate-3", bg: "bg-crema-oscuro", delay: "3s" },
 ];
 
-export default function Hero() {
-  const whatsapp = buildWhatsAppUrl(siteConfig.whatsappNumber, GENERIC_MESSAGE);
+export default async function Hero() {
+  const settings = await getSiteSettings();
+  const whatsapp = buildWhatsAppUrl(settings.whatsapp_number, GENERIC_MESSAGE);
 
   return (
     <section className="bg-dreamy relative overflow-hidden">
@@ -25,7 +27,7 @@ export default function Hero() {
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:py-20">
         <div className="text-center md:text-left">
           <p className="mb-3 inline-block rounded-full bg-cielo-suave px-4 py-1 text-xs font-bold tracking-wide text-ciruela">
-            {siteConfig.tagline}
+            {settings.store_tagline ?? siteConfig.tagline}
           </p>
           <h1 className="font-display text-4xl font-semibold leading-tight text-ciruela sm:text-5xl lg:text-6xl">
             Un pedacito de Seúl para tus días soñados

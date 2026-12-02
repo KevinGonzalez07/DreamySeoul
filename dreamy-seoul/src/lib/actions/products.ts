@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
@@ -227,6 +227,7 @@ export async function createProductAction(
   }
 
   revalidatePath("/admin/productos");
+  updateTag("products");
   redirect("/admin/productos");
 }
 
@@ -251,6 +252,7 @@ export async function updateProductAction(
   }
 
   revalidatePath("/admin/productos");
+  updateTag("products");
   redirect("/admin/productos");
 }
 
@@ -282,5 +284,6 @@ export async function deleteProductAction(
   if (paths.length > 0) await supabase.storage.from(BUCKET).remove(paths);
 
   revalidatePath("/admin/productos");
+  updateTag("products");
   return {};
 }

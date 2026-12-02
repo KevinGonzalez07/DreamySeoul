@@ -1,19 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Sparkle } from "@/components/brand/Decorations";
-import { WhatsAppIcon } from "@/components/brand/SocialIcons";
 import AvailabilityBadge from "@/components/products/AvailabilityBadge";
+import OrderWhatsAppButton from "@/components/products/OrderWhatsAppButton";
 import PriceTag from "@/components/products/PriceTag";
-import { siteConfig } from "@/lib/site-config";
 import { getAvailability } from "@/lib/utils/pricing";
-import { buildProductMessage, buildWhatsAppUrl } from "@/lib/utils/whatsapp";
 import type { Product } from "@/types";
 
 export default function ProductCard({ product }: { product: Product }) {
   const availability = getAvailability(product);
   const soldOut = availability === "sold_out";
   const cover = product.images?.[0]?.url;
-  const whatsapp = buildWhatsAppUrl(siteConfig.whatsappNumber, buildProductMessage(product));
 
   return (
     <article
@@ -69,14 +66,7 @@ export default function ProductCard({ product }: { product: Product }) {
             Agotado
           </button>
         ) : (
-          <a
-            href={whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-rosa px-4 py-2.5 text-sm font-bold text-tinta transition hover:brightness-95"
-          >
-            <WhatsAppIcon className="h-4 w-4" /> Pedir por WhatsApp
-          </a>
+          <OrderWhatsAppButton product={product} />
         )}
       </div>
     </article>

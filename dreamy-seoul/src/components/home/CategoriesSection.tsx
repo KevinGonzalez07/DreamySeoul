@@ -1,5 +1,15 @@
+import Image from "next/image";
 import Link from "next/link";
-import { BookOpen, Cookie, Droplets, Gem, Gift, Music, Sparkles, type LucideIcon } from "lucide-react";
+import {
+  BookOpen,
+  Cookie,
+  Droplets,
+  Gem,
+  Gift,
+  Music,
+  Sparkles,
+  type LucideIcon,
+} from "lucide-react";
 import SectionHeading from "@/components/home/SectionHeading";
 import type { Category } from "@/types";
 
@@ -31,8 +41,12 @@ export default function CategoriesSection({ categories }: { categories: Category
                   tints[i % tints.length]
                 }`}
               >
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/80 text-ciruela">
-                  <Icon className="h-7 w-7" />
+                <span className="relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-white/80 text-ciruela">
+                  {c.image_url ? (
+                    <Image src={c.image_url} alt="" fill sizes="56px" className="object-cover" />
+                  ) : (
+                    <Icon className="h-7 w-7" />
+                  )}
                 </span>
                 <span className="font-display text-base font-semibold leading-tight text-tinta">
                   {c.name}

@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -36,5 +36,6 @@ export async function updateStockAction(_prev: StockState, formData: FormData): 
   }
 
   revalidatePath("/admin/inventario");
+  updateTag("products");
   return { saved: true };
 }

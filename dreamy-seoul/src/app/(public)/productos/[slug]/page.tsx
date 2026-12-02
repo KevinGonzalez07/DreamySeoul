@@ -3,21 +3,23 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft } from "lucide-react";
-import { InstagramIcon, WhatsAppIcon } from "@/components/brand/SocialIcons";
+import { InstagramIcon } from "@/components/brand/SocialIcons";
 import AvailabilityBadge from "@/components/products/AvailabilityBadge";
+import OrderWhatsAppButton from "@/components/products/OrderWhatsAppButton";
 import PriceTag from "@/components/products/PriceTag";
 import ProductGallery from "@/components/products/ProductGallery";
 import ProductGrid from "@/components/products/ProductGrid";
 import { getProductBySlug, getProducts, getRelatedProducts } from "@/lib/queries/products";
-import { instagramUrl, siteConfig } from "@/lib/site-config";
+import { getSiteSettings } from "@/lib/queries/settings";
+import { instagramProfileUrl } from "@/lib/utils/links";
 import { getAvailability } from "@/lib/utils/pricing";
-import { buildProductMessage, buildWhatsAppUrl } from "@/lib/utils/whatsapp";
 
 type Params = Promise<{ slug: string }>;
 
 export async function generateStaticParams() {
   const products = await getProducts();
-  return products.map((p) => ({ slug: p.slug }));
+  // Next exige al menos un valor; si aún no hay productos se usa uno de relleno
+  return products.length > 0 ? products.map((p) => ({ slug: p.slug })) : [{ slug: "producto" }];
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
@@ -35,12 +37,11 @@ async function ProductDetail({ params }: { params: Params }) {
   const product = await getProductBySlug(slug);
   if (!product) notFound();
 
-  const related = await getRelatedProducts(product);
+  const [related, settings] = await Promise.all([getRelatedProducts(product), getSiteSettings()]);
   const availability = getAvailability(product);
   const soldOut = availability === "sold_out";
-  const whatsapp = buildWhatsAppUrl(siteConfig.whatsappNumber, buildProductMessage(product));
-  const lowStock =
-    availability === "available" && (product.stock_quantity ?? 0) > 0 && (product.stock_quantity ?? 0) <= 5;
+  const stock = product.stock_quantity ?? 0;
+  const lowStock = availability === "available" && stock > 0 && stock <= 5;
 
   return (
     <>
@@ -71,9 +72,7 @@ async function ProductDetail({ params }: { params: Params }) {
             <div className="flex items-center gap-3">
               <AvailabilityBadge availability={availability} />
               {lowStock && (
-                <span className="text-sm font-bold text-ciruela">
-                  ¡Últimas {product.stock_quantity} piezas!
-                </span>
+                <span className="text-sm font-bold text-ciruela">¡Últimas {stock} piezas!</span>
               )}
             </div>
 
@@ -99,17 +98,10 @@ async function ProductDetail({ params }: { params: Params }) {
                   Agotado
                 </button>
               ) : (
-                <a
-                  href={whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-rosa px-6 py-3 font-bold text-tinta transition hover:brightness-95"
-                >
-                  <WhatsAppIcon /> Pedir por WhatsApp
-                </a>
+                <OrderWhatsAppButton product={product} size="lg" />
               )}
               <a
-                href={instagramUrl}
+                href={instagramProfileUrl(settings.instagram_handle)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-lila-suave px-6 py-3 font-bold text-ciruela transition hover:brightness-95"

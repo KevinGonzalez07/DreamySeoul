@@ -1,13 +1,11 @@
 import Link from "next/link";
 import { CrescentMoon, Sparkle } from "@/components/brand/Decorations";
-import Footer from "@/components/layout/Footer";
-import Navbar from "@/components/layout/Navbar";
+import PublicShell from "@/components/layout/PublicShell";
 
 export default function NotFound() {
   return (
-    <>
-      <Navbar />
-      <main className="bg-dreamy relative overflow-hidden">
+    <PublicShell>
+      <div className="bg-dreamy relative overflow-hidden">
         <Sparkle className="absolute left-[15%] top-16 h-5 w-5 text-lila" />
         <Sparkle className="absolute right-[18%] top-28 h-4 w-4 text-dorado" />
         <div className="mx-auto flex max-w-xl flex-col items-center px-4 py-24 text-center">
@@ -33,8 +31,7 @@ export default function NotFound() {
             </Link>
           </div>
         </div>
-      </main>
-      <Footer />
-    </>
+      </div>
+    </PublicShell>
   );
 }

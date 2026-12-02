@@ -6,7 +6,9 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { InstagramIcon, WhatsAppIcon } from "@/components/brand/SocialIcons";
-import { siteConfig, instagramUrl } from "@/lib/site-config";
+import { useSiteSettings } from "@/components/layout/SiteSettingsProvider";
+import { siteConfig } from "@/lib/site-config";
+import { instagramProfileUrl } from "@/lib/utils/links";
 import { buildWhatsAppUrl, GENERIC_MESSAGE } from "@/lib/utils/whatsapp";
 
 const links = [
@@ -20,6 +22,7 @@ const links = [
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const settings = useSiteSettings();
 
   const isActive = (href: string) => {
     if (href.includes("#")) return false;
@@ -27,7 +30,8 @@ export default function Navbar() {
     return pathname.startsWith(href);
   };
 
-  const whatsapp = buildWhatsAppUrl(siteConfig.whatsappNumber, GENERIC_MESSAGE);
+  const whatsapp = buildWhatsAppUrl(settings.whatsapp_number, GENERIC_MESSAGE);
+  const instagram = instagramProfileUrl(settings.instagram_handle);
 
   return (
     <header className="sticky top-0 z-50 border-b border-lila-suave bg-crema/85 backdrop-blur-md">
@@ -64,7 +68,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-1">
           <a
-            href={instagramUrl}
+            href={instagram}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram de Dreamy Seoul"

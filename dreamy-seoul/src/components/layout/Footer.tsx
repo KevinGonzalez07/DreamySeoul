@@ -1,13 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { InstagramIcon, WhatsAppIcon } from "@/components/brand/SocialIcons";
 import { Sparkle } from "@/components/brand/Decorations";
-import { siteConfig, instagramUrl } from "@/lib/site-config";
-import { buildWhatsAppUrl, GENERIC_MESSAGE } from "@/lib/utils/whatsapp";
+import { InstagramIcon, WhatsAppIcon } from "@/components/brand/SocialIcons";
 import CurrentYear from "@/components/layout/CurrentYear";
+import { siteConfig } from "@/lib/site-config";
+import { instagramProfileUrl } from "@/lib/utils/links";
+import { buildWhatsAppUrl, GENERIC_MESSAGE } from "@/lib/utils/whatsapp";
+import type { SiteSettings } from "@/types";
 
-export default function Footer() {
-  const whatsapp = buildWhatsAppUrl(siteConfig.whatsappNumber, GENERIC_MESSAGE);
+export default function Footer({ settings }: { settings: SiteSettings }) {
+  const whatsapp = buildWhatsAppUrl(settings.whatsapp_number, GENERIC_MESSAGE);
 
   return (
     <footer className="relative mt-20 overflow-hidden bg-lila-suave">
@@ -21,7 +23,7 @@ export default function Footer() {
             {siteConfig.name}
           </p>
           <p className="font-hangul text-dorado">{siteConfig.nameKo}</p>
-          <p className="text-sm text-tinta">{siteConfig.tagline}</p>
+          <p className="text-sm text-tinta">{settings.store_tagline ?? siteConfig.tagline}</p>
         </div>
 
         <nav aria-label="Pie de página">
@@ -46,18 +48,18 @@ export default function Footer() {
               <WhatsAppIcon className="h-5 w-5 text-ciruela" /> WhatsApp
             </a>
             <a
-              href={instagramUrl}
+              href={instagramProfileUrl(settings.instagram_handle)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-tinta hover:underline"
             >
-              <InstagramIcon className="h-5 w-5 text-ciruela" /> @{siteConfig.instagramHandle}
+              <InstagramIcon className="h-5 w-5 text-ciruela" /> @{settings.instagram_handle}
             </a>
           </div>
         </div>
       </div>
 
-        <div className="border-t border-lila/40 py-4 text-center text-xs text-ciruela">
+      <div className="border-t border-lila/40 py-4 text-center text-xs text-ciruela">
         © <CurrentYear /> {siteConfig.name}. Todos los precios en pesos mexicanos (MXN).
       </div>
     </footer>

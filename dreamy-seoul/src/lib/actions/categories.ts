@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
@@ -89,6 +89,8 @@ export async function createCategoryAction(
   if (error) return { error: friendlyError(error) };
 
   revalidatePath("/admin/categorias");
+  updateTag("categories");
+  updateTag("products");
   redirect("/admin/categorias");
 }
 
@@ -119,6 +121,8 @@ export async function updateCategoryAction(
   }
 
   revalidatePath("/admin/categorias");
+  updateTag("categories");
+  updateTag("products");
   redirect("/admin/categorias");
 }
 
@@ -162,5 +166,7 @@ export async function deleteCategoryAction(
 
   await removeStoredImage(current?.image_url ?? null);
   revalidatePath("/admin/categorias");
+  updateTag("categories");
+  updateTag("products");
   return {};
 }

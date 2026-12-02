@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
@@ -100,6 +100,7 @@ export async function createEventAction(
   }
 
   revalidatePath("/admin/eventos");
+  updateTag("events");
   redirect("/admin/eventos");
 }
 
@@ -132,6 +133,7 @@ export async function updateEventAction(
   }
 
   revalidatePath("/admin/eventos");
+  updateTag("events");
   redirect("/admin/eventos");
 }
 
@@ -158,5 +160,6 @@ export async function deleteEventAction(
 
   await removeStoredImage(current?.image_url ?? null);
   revalidatePath("/admin/eventos");
+  updateTag("events");
   return {};
 }

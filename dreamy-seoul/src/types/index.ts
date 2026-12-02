@@ -46,7 +46,9 @@ export interface DreamyEvent {
   is_published: boolean;
 }
 
-export interface SiteSettings {
+  export interface SiteSettings {
   whatsapp_number: string;
   instagram_handle: string;
+  contact_email: string | null;
+  store_tagline: string | null;
 }

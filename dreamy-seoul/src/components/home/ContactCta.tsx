@@ -1,10 +1,12 @@
-import { InstagramIcon, WhatsAppIcon } from "@/components/brand/SocialIcons";
 import { Sparkle } from "@/components/brand/Decorations";
-import { instagramUrl, siteConfig } from "@/lib/site-config";
+import { InstagramIcon, WhatsAppIcon } from "@/components/brand/SocialIcons";
+import { getSiteSettings } from "@/lib/queries/settings";
+import { instagramProfileUrl } from "@/lib/utils/links";
 import { buildWhatsAppUrl, GENERIC_MESSAGE } from "@/lib/utils/whatsapp";
 
-export default function ContactCta() {
-  const whatsapp = buildWhatsAppUrl(siteConfig.whatsappNumber, GENERIC_MESSAGE);
+export default async function ContactCta() {
+  const settings = await getSiteSettings();
+  const whatsapp = buildWhatsAppUrl(settings.whatsapp_number, GENERIC_MESSAGE);
 
   return (
     <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
@@ -29,7 +31,7 @@ export default function ContactCta() {
             <WhatsAppIcon /> WhatsApp
           </a>
           <a
-            href={instagramUrl}
+            href={instagramProfileUrl(settings.instagram_handle)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-bold text-ciruela shadow-sm transition hover:brightness-95"
