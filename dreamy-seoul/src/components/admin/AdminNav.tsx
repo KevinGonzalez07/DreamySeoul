@@ -7,10 +7,10 @@ import { Boxes, CalendarDays, LayoutDashboard, Package, Settings, Tags } from "l
 const items = [
   { href: "/admin", label: "Inicio", icon: LayoutDashboard, ready: true },
   { href: "/admin/productos", label: "Productos", icon: Package, ready: true },
-  { href: "/admin/inventario", label: "Inventario", icon: Boxes, ready: false },
+  { href: "/admin/inventario", label: "Inventario", icon: Boxes, ready: true },
   { href: "/admin/categorias", label: "Categorías", icon: Tags, ready: true },
-  { href: "/admin/eventos", label: "Eventos", icon: CalendarDays, ready: false },
-  { href: "/admin/configuracion", label: "Configuración", icon: Settings, ready: false },
+  { href: "/admin/eventos", label: "Eventos", icon: CalendarDays, ready: true },
+  { href: "/admin/configuracion", label: "Configuración", icon: Settings, ready: true },
 ];
 
 export default function AdminNav() {
