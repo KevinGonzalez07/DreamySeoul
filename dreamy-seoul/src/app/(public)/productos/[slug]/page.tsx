@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ProductJsonLd from "@/components/products/ProductJsonLd";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -26,9 +27,17 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params;
   const product = await getProductBySlug(slug);
   if (!product) return { title: "Producto no encontrado" };
+
+  const description = product.description ?? `${product.name} en Dreamy Seoul.`;
   return {
     title: product.name,
-    description: product.description ?? `${product.name} en Dreamy Seoul.`,
+    description,
+    alternates: { canonical: `/productos/${product.slug}` },
+    openGraph: {
+      title: product.name,
+      description,
+      images: [product.images?.[0]?.url ?? "/brand/logo-512.png"],
+    },
   };
 }
 
@@ -45,6 +54,7 @@ async function ProductDetail({ params }: { params: Params }) {
 
   return (
     <>
+      <ProductJsonLd product={product} />
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <Link
           href="/productos"

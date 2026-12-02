@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Nunito, Noto_Sans_KR } from "next/font/google";
 import "./globals.css";
+import { siteUrl } from "@/lib/site-url";
 
 // Serif suave para títulos, parecida a la del logo
 const fraunces = Fraunces({
@@ -25,6 +26,7 @@ const notoKr = Noto_Sans_KR({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Dreamy Seoul | Productos coreanos en México",
     template: "%s | Dreamy Seoul",
