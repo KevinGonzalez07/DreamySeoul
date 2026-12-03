@@ -11,7 +11,7 @@ async function fetchSettings(): Promise<SiteSettings> {
   const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("site_settings")
-    .select("whatsapp_number, instagram_handle, contact_email, store_tagline")
+    .select("whatsapp_number, instagram_handle, facebook_url, contact_email, store_tagline")
     .eq("id", 1)
     .single();
 
@@ -28,6 +28,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     return {
       whatsapp_number: siteConfig.whatsappNumber,
       instagram_handle: siteConfig.instagramHandle,
+      facebook_url: null,
       contact_email: null,
       store_tagline: null,
     };

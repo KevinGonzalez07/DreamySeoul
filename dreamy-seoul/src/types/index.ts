@@ -49,6 +49,7 @@ export interface DreamyEvent {
   export interface SiteSettings {
   whatsapp_number: string;
   instagram_handle: string;
+  facebook_url: string | null;
   contact_email: string | null;
   store_tagline: string | null;
 }

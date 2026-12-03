@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { InstagramIcon, WhatsAppIcon } from "@/components/brand/SocialIcons";
+import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/components/brand/SocialIcons";
 import PageHeader from "@/components/layout/PageHeader";
 import { getSiteSettings } from "@/lib/queries/settings";
 import { instagramProfileUrl } from "@/lib/utils/links";
@@ -28,7 +28,8 @@ export default async function ContactPage() {
       />
 
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className={`grid gap-4 ${settings.facebook_url ? "md:grid-cols-3" : "md:grid-cols-2"}`}
+        >
           <a
             href={whatsapp}
             target="_blank"
@@ -43,7 +44,7 @@ export default async function ContactPage() {
               <span className="text-sm text-tinta/80">Pedidos y preguntas directas</span>
             </span>
           </a>
-
+          
           <a
             href={instagramProfileUrl(settings.instagram_handle)}
             target="_blank"
@@ -58,6 +59,24 @@ export default async function ContactPage() {
               <span className="text-sm text-tinta/80">@{settings.instagram_handle}</span>
             </span>
           </a>
+
+          {settings.facebook_url && (
+            <a
+              href={settings.facebook_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-4 rounded-3xl bg-cielo-suave p-6 transition hover:-translate-y-1 hover:shadow-md"
+            >
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/80 text-ciruela">
+                <FacebookIcon className="h-7 w-7" />
+              </span>
+              <span>
+                <span className="block font-display text-xl font-semibold text-tinta">Facebook</span>
+                <span className="text-sm text-tinta/80">Síguenos y mira nuestras novedades</span>
+              </span>
+            </a>
+          )}
+
         </div>
 
         {settings.contact_email && (

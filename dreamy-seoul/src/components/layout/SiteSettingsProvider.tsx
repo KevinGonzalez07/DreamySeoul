@@ -7,6 +7,7 @@ import type { SiteSettings } from "@/types";
 const defaults: SiteSettings = {
   whatsapp_number: siteConfig.whatsappNumber,
   instagram_handle: siteConfig.instagramHandle,
+  facebook_url: null,
   contact_email: null,
   store_tagline: null,
 };

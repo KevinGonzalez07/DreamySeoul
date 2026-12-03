@@ -25,6 +25,44 @@ function normalizeInstagram(raw: string): string | null {
   return /^[A-Za-z0-9._]{1,30}$/.test(handle) ? handle : null;
 }
 
+const FACEBOOK_HOSTS = ["facebook.com", "www.facebook.com", "m.facebook.com", "fb.com", "www.fb.com"];
+
+/**
+ * Acepta "tupagina", "facebook.com/tupagina" o el enlace completo.
+ * Vacío -> sin Facebook. Cualquier otro sitio se rechaza.
+ */
+function normalizeFacebook(raw: string): { ok: true; value: string | null } | { ok: false } {
+  const input = raw.trim();
+  if (!input) return { ok: true, value: null };
+
+  const isBareHost = /^(www\.|m\.)?(facebook|fb)\.com$/i.test(input);
+
+  // Solo el nombre de la página
+  if (!isBareHost && /^[A-Za-z0-9.\-]{5,50}$/.test(input)) {
+    return { ok: true, value: `https://www.facebook.com/${input}` };
+  }
+
+  try {
+    const url = new URL(/^https?:\/\//i.test(input) ? input : `https://${input}`);
+    if (!FACEBOOK_HOSTS.includes(url.hostname.toLowerCase())) return { ok: false };
+
+    const path = url.pathname.replace(/\/+$/, "");
+    if (!path) return { ok: false };
+
+    // Las páginas sin nombre usan /profile.php?id=NÚMERO
+    let suffix = "";
+    if (path === "/profile.php") {
+      const id = url.searchParams.get("id");
+      if (!id || !/^\d+$/.test(id)) return { ok: false };
+      suffix = `?id=${id}`;
+    }
+
+    return { ok: true, value: `https://www.facebook.com${path}${suffix}` };
+  } catch {
+    return { ok: false };
+  }
+}
+
 const emailSchema = z.email();
 
 export async function updateSettingsAction(
@@ -44,6 +82,14 @@ export async function updateSettingsAction(
     return { error: "El usuario de Instagram no es válido. Usa letras, números, puntos o guiones bajos." };
   }
 
+  const facebook = normalizeFacebook(get("facebook_url"));
+  if (!facebook.ok) {
+    return {
+      error:
+        "El enlace de Facebook no es válido. Pega la dirección de tu página (por ejemplo facebook.com/tupagina).",
+    };
+  }
+
   const email = get("contact_email");
   if (email && !emailSchema.safeParse(email).success) {
     return { error: "El correo de contacto no es válido." };
@@ -58,6 +104,7 @@ export async function updateSettingsAction(
     .update({
       whatsapp_number: whatsapp,
       instagram_handle: instagram,
+      facebook_url: facebook.value,
       contact_email: email || null,
       store_tagline: tagline || null,
     })

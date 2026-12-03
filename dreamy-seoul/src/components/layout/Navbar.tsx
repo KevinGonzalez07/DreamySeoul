@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { InstagramIcon, WhatsAppIcon } from "@/components/brand/SocialIcons";
+import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/components/brand/SocialIcons";
 import { useSiteSettings } from "@/components/layout/SiteSettingsProvider";
 import { siteConfig } from "@/lib/site-config";
 import { instagramProfileUrl } from "@/lib/utils/links";
@@ -32,6 +32,8 @@ export default function Navbar() {
 
   const whatsapp = buildWhatsAppUrl(settings.whatsapp_number, GENERIC_MESSAGE);
   const instagram = instagramProfileUrl(settings.instagram_handle);
+
+  const iconLink = "rounded-full p-2 text-ciruela transition hover:bg-rosa-suave";
 
   return (
     <header className="sticky top-0 z-50 border-b border-lila-suave bg-crema/85 backdrop-blur-md">
@@ -66,13 +68,25 @@ export default function Navbar() {
           ))}
         </nav>
 
+        {/* Redes y menú: todos los iconos van juntos en este grupo */}
         <div className="flex items-center gap-1">
+          {settings.facebook_url && (
+            <a
+              href={settings.facebook_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook de Dreamy Seoul"
+              className={iconLink}
+            >
+              <FacebookIcon />
+            </a>
+          )}
           <a
             href={instagram}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram de Dreamy Seoul"
-            className="rounded-full p-2 text-ciruela transition hover:bg-rosa-suave"
+            className={iconLink}
           >
             <InstagramIcon />
           </a>
@@ -81,7 +95,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp de Dreamy Seoul"
-            className="rounded-full p-2 text-ciruela transition hover:bg-rosa-suave"
+            className={iconLink}
           >
             <WhatsAppIcon />
           </a>

@@ -11,6 +11,7 @@ type Props = {
   settings: {
     whatsapp_number: string;
     instagram_handle: string;
+    facebook_url: string | null;
     contact_email: string | null;
     store_tagline: string | null;
   };
@@ -21,6 +22,7 @@ export default function SettingsForm({ settings }: Props) {
 
   const [whatsapp, setWhatsapp] = useState(settings.whatsapp_number);
   const [instagram, setInstagram] = useState(settings.instagram_handle);
+  const [facebook, setFacebook] = useState(settings.facebook_url ?? "");
   const [email, setEmail] = useState(settings.contact_email ?? "");
   const [tagline, setTagline] = useState(settings.store_tagline ?? "");
 
@@ -54,6 +56,21 @@ export default function SettingsForm({ settings }: Props) {
         />
         <p className="mt-1 text-xs text-tinta/60">
           Puedes escribirlo como @usuario, usuario o pegar el enlace de tu perfil.
+        </p>
+      </div>
+
+      <div>
+        <label htmlFor="facebook_url" className={labelClass}>Página de Facebook (opcional)</label>
+        <input
+          id="facebook_url"
+          name="facebook_url"
+          value={facebook}
+          onChange={(e) => setFacebook(e.target.value)}
+          placeholder="facebook.com/tupagina"
+          className={inputClass}
+        />
+        <p className="mt-1 text-xs text-tinta/60">
+          Pega el enlace de tu página. Si lo dejas vacío, Facebook no se muestra en el sitio.
         </p>
       </div>
 

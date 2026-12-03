@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Sparkle } from "@/components/brand/Decorations";
-import { InstagramIcon, WhatsAppIcon } from "@/components/brand/SocialIcons";
+import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/components/brand/SocialIcons";
 import CurrentYear from "@/components/layout/CurrentYear";
 import { siteConfig } from "@/lib/site-config";
 import { instagramProfileUrl } from "@/lib/utils/links";
@@ -55,6 +55,16 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
             >
               <InstagramIcon className="h-5 w-5 text-ciruela" /> @{settings.instagram_handle}
             </a>
+                {settings.facebook_url && (
+              <a
+                href={settings.facebook_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-tinta hover:underline"
+              >
+                <FacebookIcon className="h-5 w-5 text-ciruela" /> Facebook
+              </a>
+            )}
           </div>
         </div>
       </div>
